@@ -1,0 +1,41 @@
+<view class="container">
+  <!-- 笔记块 -->
+  <view class="note-block" bindtap="openModal">
+    <text>{{firstLineContent || '点击这里开始记录笔记...'}}</text>
+  </view>
+  
+  <!-- 全屏弹窗 -->
+  <view wx:if="{{showModal}}" class="fullscreen-modal">
+    <!-- 顶部图标栏 - 仅修改返回按钮绑定 -->
+    <view class="top-icon-bar">
+      <view class="left-icons">
+        <image src="/images/more2.png" class="icon" bindtap=""/>
+        <image src="/images/back.png" class="icon" bindtap="onBackTap"/>
+      </view>
+      <view class="right-icons">
+        <image src="/images/tu.png" class="icon"/>
+        <image src="/images/m.png" class="icon"/>
+      </view>
+    </view>
+    
+    <!-- 中央编辑区 - 完全不变 -->
+    <scroll-view class="edit-area" scroll-y>
+      <textarea 
+        class="note-textarea" 
+        placeholder="在这里输入内容..." 
+        value="{{editingContent}}"
+        bindinput="handleInput"
+        auto-height
+        focus
+      ></textarea>
+    </scroll-view>
+    
+    <!-- 底部图标栏 - 完全不变 -->
+    <view class="bottom-icon-bar">
+      <image src="/images/add2.png" class="icon"/>
+      <image src="/images/suob.png" class="icon"/>
+      <image src="/images/gongneng.png" class="icon"/>
+      <image src="/images/search.png" class="icon"/>
+    </view>
+  </view>
+</view>

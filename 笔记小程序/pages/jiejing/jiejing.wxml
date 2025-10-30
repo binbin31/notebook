@@ -1,0 +1,84 @@
+<view class="container">
+  <!-- 顶部导航栏 -->
+  <view class="custom-navbar">
+    <view class="navbar-left">捷径</view>
+    <view class="navbar-right">
+      <image src="/images/search.png" class="navbar-icon"></image>
+      <image src="/images/more.png" class="navbar-icon"></image>
+    </view>
+  </view>
+
+  <!-- 快速访问标题 -->
+  <view class="quick-access-title">
+    <text class="light-text">快捷访问</text>
+  </view>
+
+  <!-- 快捷访问灰色块 -->
+  <view class="empty-document-block">
+    <image src="/images/box.png" class="empty-icon"></image>
+    <text class="section-title">点击添加文档</text>
+  </view>
+
+  <!-- 最近编辑标题 -->
+  <view class="section-title-container">
+    <text class="section-title">最近编辑</text>
+  </view>
+
+  <!-- 最近编辑列表 -->
+  <view class="recent-blocks-container">
+    <view class="empty-recent-block" wx:if="{{!recentBlocks.length}}">
+      <text class="empty-recent-text">暂无最近编辑的文档</text>
+    </view>
+    
+    <scroll-view class="scroll-container" scroll-y wx:else>
+      <view class="blocks-wrapper">
+        <view 
+          wx:for="{{recentBlocks}}" 
+          wx:key="id"
+          class="gray-block"
+          bindtap="openNote"
+          data-id="{{item.id}}"
+        >
+          <image src="/images/more.png" class="more-icon"></image>
+          <view class="block-content">
+            <image src="/images/notebook.png" class="notebook-icon"></image>
+            <text class="block-title">{{item.title}}</text>
+            <text class="block-date">{{item.date}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 全屏编辑弹窗 -->
+  <view wx:if="{{showModal}}" class="fullscreen-modal">
+    <view class="top-icon-bar">
+      <view class="left-icons">
+        <image src="/images/more2.png" class="icon"/>
+        <image src="/images/back.png" class="icon" bindtap="onBackTap"/>
+      </view>
+      <view class="right-icons">
+        <image src="/images/tu.png" class="icon"/>
+        <image src="/images/m.png" class="icon"/>
+      </view>
+    </view>
+    
+    <scroll-view class="edit-area" scroll-y>
+      <textarea 
+        class="note-textarea" 
+        placeholder="在这里输入内容..." 
+        value="{{editingContent}}"
+        bindinput="handleInput"
+        auto-height
+        focus
+      ></textarea>
+    </scroll-view>
+    
+    <view class="bottom-icon-bar">
+      <image src="/images/add2.png" class="icon"/>
+      <image src="/images/suob.png" class="icon"/>
+      <image src="/images/gongneng.png" class="icon"/>
+      <image src="/images/search.png" class="icon"/>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,123 @@
+<view class="custom-navbar">
+  <view class="navbar-left">全部文档</view>
+  <view class="navbar-right">
+    <image src="/images/search.png" class="navbar-icon"></image>
+    <image src="/images/more.png" class="navbar-icon"></image>
+  </view>
+</view>
+
+<view class="block-container">
+  <view class="blocks-wrapper">
+    <view 
+      wx:for="{{blocks}}" 
+      wx:key="id"
+      class="gray-block"
+      bindtap="openNote"
+      data-id="{{item.id}}"
+    >
+      <!-- 右上角更多图标 -->
+      <image 
+        src="/images/more.png" 
+        class="more-icon" 
+        bindtap="onMoreTap"
+        data-id="{{item.id}}"
+      ></image>
+      
+      <!-- 主要内容 -->
+      <view class="block-content">
+        <image src="/images/notebook.png" class="notebook-icon"></image>
+        <text class="block-title">{{item.title}}</text>
+        <text class="block-date">{{item.date}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<image 
+  src="/images/add.png" 
+  class="float-icon"
+  bindtap="addBlock"
+></image>
+
+<!-- 全屏编辑弹窗 -->
+<view wx:if="{{showModal}}" class="fullscreen-modal">
+  <!-- 顶部图标栏 -->
+  <view class="top-icon-bar">
+    <view class="left-icons">
+      <image src="/images/more2.png" class="icon"/>
+      <image src="/images/back.png" class="icon" bindtap="onBackTap"/>
+    </view>
+    <view class="right-icons">
+      <image src="/images/tu.png" class="icon"/>
+      <image src="/images/m.png" class="icon"/>
+    </view>
+  </view>
+  
+  <!-- 中央编辑区 -->
+  <scroll-view class="edit-area" scroll-y>
+    <textarea 
+      class="note-textarea" 
+      placeholder="在这里输入内容..." 
+      value="{{editingContent}}"
+      bindinput="handleInput"
+      auto-height
+      focus
+    ></textarea>
+  </scroll-view>
+  
+  <!-- 底部图标栏 -->
+  <view class="bottom-icon-bar">
+    <image src="/images/add2.png" class="icon"/>
+    <image src="/images/suob.png" class="icon"/>
+    <image src="/images/gongneng.png" class="icon"/>
+    <image src="/images/search.png" class="icon"/>
+  </view>
+</view>
+
+<!-- 操作菜单弹窗 -->
+<view wx:if="{{showActionMenu}}" class="action-menu-mask" bindtap="closeActionMenu">
+  <view class="action-menu" catchtap="stopPropagation">
+    <view class="menu-item" bindtap="onRename">重命名</view>
+    <view class="menu-item" bindtap="onMove">移动</view>
+    <view class="menu-item delete-item" bindtap="onDelete">删除</view>
+  </view>
+</view>
+<view wx:if="{{showRenameModal}}" class="rename-modal-mask" bindtap="cancelRename">
+  <view class="rename-modal" catchtap="stopPropagation">
+    <view class="rename-title">重命名笔记</view>
+    <input 
+      class="rename-input" 
+      value="{{newTitle}}" 
+      bindinput="handleRenameInput"
+      placeholder="请输入新标题"
+      focus
+    />
+    <view class="rename-buttons">
+      <button class="rename-cancel" bindtap="cancelRename">取消</button>
+      <button class="rename-confirm" bindtap="confirmRename">确定</button>
+    </view>
+  </view>
+</view>
+
+
+<view wx:if="{{showWelcome}}" class="welcome-mask" bindtap="hideWelcome">
+  <view class="welcome-card" catchtap="stopPropagation">
+    <view class="welcome-title">欢迎使用笔记应用</view>
+    <view class="welcome-content">
+      <rich-text nodes="• 点击 <b>下方+</b> 号新建笔记"></rich-text>
+      <rich-text nodes="•点击笔记卡片编辑内容"></rich-text>
+      <rich-text nodes="• 卡片默认是<b>无标题</b>，如有改动则首行文字 <b>为标题</b>"></rich-text>
+      <rich-text nodes="• 内容修改后按<b>返回键选择是否保存</b>"></rich-text>
+  <rich-text nodes="• 卡片右上角可有<b>重命名和删除功能</b>"></rich-text>
+  <rich-text nodes="• 第二页中的最近编辑是按照<b>主页中的编辑顺序(点击有动画效果)</b>，点击刷新可以看到"></rich-text>
+  <rich-text nodes="• 本弹窗再次刷新即可出现"></rich-text>
+  <rich-text nodes="• 程序原版：<b>幕布app</b>"></rich-text>
+     
+      
+     
+
+     
+    </view>
+    <button class="welcome-button" bindtap="hideWelcome">我知道了</button>
+  </view>
+</view>

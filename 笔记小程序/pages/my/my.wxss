@@ -1,0 +1,192 @@
+.dashboard-container {
+  padding: 20px;
+  background-color: #ffffff;
+  min-height: 100vh;
+}
+
+/* 修改后的标题区域样式 */
+.header {
+  margin-bottom: 20px;
+}
+
+.title-container {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 5px;
+}
+
+.circle-title {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #74a5d3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 10px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+}
+
+.user-id {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 2px;
+}
+.user-info
+{
+  margin-bottom: 20rpx;
+}
+
+.upgrade-banner {
+  background-color: #f0f7ff;
+  padding: 10px 15px;
+  border-radius: 5px;
+  color: #333;
+  font-size: 14px;
+}
+
+.highlight-text {
+  color: #227ca0; 
+  font-weight: bold;
+}
+
+.stats-container {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.stats-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.stat-item {
+  text-align: center;
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #999;
+}
+
+.divider {
+  height: 1px;
+  background-color: #eee;
+  margin: 20px 0;
+}
+/* 今日状态容器 */
+.status-container {
+  background-color: #fff;
+  border-radius: 5px;
+  padding: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.status-title {
+  color: #666;
+  font-size: 28rpx;
+  margin-bottom: 8px;
+}
+
+.status-content {
+  display: flex;
+  align-items: center;
+}
+
+.status-icon {
+  width: 100rpx;
+  height: 100rpx;
+  margin-right: 15px;
+}
+.status-text {
+  font-size: 25px;
+  color: #333;
+}
+.status-right-image {
+  width: 250rpx;
+  height: 120rpx;
+  margin-right:25rpx;
+}
+/* 幕布精选样式 */
+.section {
+  margin-bottom: 25px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  font-size: 12px;
+  color: #999;
+  display: block;
+ 
+}
+
+/* 菜单列表样式 */
+.menu-list {
+  background-color: #fff;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.menu-item {
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #f0f0f0;
+  position: relative;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item text {
+  margin-left: 15px;
+  flex: 1;
+}
+
+.menu-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.left-icon {
+  margin-right: 10px;
+}
+
+.right-icon {
+  margin-left: 10px;
+}
+
+

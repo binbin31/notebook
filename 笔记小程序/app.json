@@ -1,0 +1,41 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/jiejing/jiejing",
+
+    "pages/show/show",
+    "pages/my/my"
+
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "",
+    "navigationBarBackgroundColor": "#ffffff"
+  },
+  "tabBar": {
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "/images/homew.png",
+        "selectedIconPath": "/images/homeb.png"
+      },
+      {
+        "pagePath": "pages/jiejing/jiejing",
+        "text": "捷径",
+        "iconPath": "/images/shouchangw.png",
+        "selectedIconPath": "/images/shouchangb.png"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的",
+        "iconPath": "/images/smilew.png",
+        "selectedIconPath": "/images/smileb.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
